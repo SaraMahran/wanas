@@ -71,6 +71,20 @@
   gap: 0.5rem;
 }
 
+.navbar[dir='rtl'] .navbar-right,
+.navbar[dir='rtl'] .navbar-preferences {
+  reading-flow: flex-visual;
+}
+
+.navbar[dir='rtl'] .nav-login,
+.navbar[dir='rtl'] .theme-toggle {
+  order: 1;
+}
+
+.navbar[dir='rtl'] .navbar-preferences {
+  order: 2;
+}
+
 .navbar .nav-language {
   border: 1px solid currentColor;
   border-radius: 999px;

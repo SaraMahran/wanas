@@ -9,7 +9,7 @@ export default function Navbar({ dark, setDark }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <nav className={`navbar ${dark ? 'dark' : ''}`}>
+    <nav className={`navbar ${dark ? 'dark' : ''}`} dir={english ? 'ltr' : 'rtl'}>
       <Link to="/" className="navbar-logo" onClick={() => setMenuOpen(false)}>
         <img src="/logo.png" alt="Wanas ونس" className="logo-img" />
       </Link>
@@ -36,7 +36,7 @@ export default function Navbar({ dark, setDark }) {
         )}
         <Link
           to="/login"
-          className={`nav-link ${location.pathname === '/login' ? 'nav-link-active' : ''}`}
+          className={`nav-link nav-login ${location.pathname === '/login' ? 'nav-link-active' : ''}`}
           onClick={() => setMenuOpen(false)}
         >
           <bdi lang={english ? 'en' : 'ar'}>{english ? 'Login' : 'سجل دخولك'}</bdi>
