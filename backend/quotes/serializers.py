@@ -21,4 +21,4 @@ class QuoteSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Quote
-        fields = ['id', 'text', 'author', 'book', 'moods', 'keywords', 'language', 'created_at']
+        fields = ['id', 'text', 'author', 'book', 'moods', 'keywords', 'language', 'content_warning', 'created_at']

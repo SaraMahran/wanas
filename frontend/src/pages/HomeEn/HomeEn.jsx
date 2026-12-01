@@ -4,13 +4,14 @@ import '../../components/QuoteCard/QuoteCard.css'
 import '../Home/Home.css'
 import './HomeEn.css'
 import { getRandomQuote, getMoods } from '../../services/quotes'
+import { CONTENT_WARNINGS } from '../../services/contentWarnings'
 
 const LOADING_PHRASES = [
   'A book that knows the way to my heart',
   'Words of light that tickle the darkness of night',
   'Between my hands, a book that carries the whole world to me',
   'Imagination that softens the harshness of reality',
-  'Wanas — a companion for the soul in nights of silence',
+  'Wanas, a companion for the soul in nights of silence',
 ]
 
 export default function HomeEn({ dark }) {
@@ -22,6 +23,13 @@ export default function HomeEn({ dark }) {
   const [phraseIndex, setPhraseIndex] = useState(0)
   const [phraseVisible, setPhraseVisible] = useState(true)
   const [copied, setCopied] = useState(false)
+  const [revealed, setRevealed] = useState(false)
+
+  // A quote with a warning stays hidden until the reader chooses to show it
+  const hidden = Boolean(quote && quote.content_warning) && !revealed
+  const warningText = quote && quote.content_warning
+    ? (CONTENT_WARNINGS[quote.content_warning]?.en ?? 'This quote may be sensitive')
+    : ''
 
   useEffect(() => {
     getMoods('en').then(data => setMoods(data)).catch(() => {})
@@ -44,6 +52,7 @@ export default function HomeEn({ dark }) {
     setPhraseVisible(true)
     setShowMoods(false)
     setCopied(false)
+    setRevealed(false)
     try {
       let data = await getRandomQuote(moodId, 'en')
       let attempts = 0
@@ -84,7 +93,7 @@ export default function HomeEn({ dark }) {
 
       {!quote && !loading && (
         <section className="hero hero-en">
-          <p className="hero-tagline">"Books were the emblems of a secret brotherhood. For she had but a single weapon against the world of crudity surrounding her: the novels."</p>
+          <p className="hero-tagline">"She had nothing, in the face of the world of triviality surrounding her, but one weapon: Books!"</p>
           <p className="hero-author">— Milan Kundera</p>
           <p className="hero-sub">From my library, to you</p>
           <button className="btn-discover" onClick={() => fetchQuote()}>
@@ -106,6 +115,13 @@ export default function HomeEn({ dark }) {
                     {LOADING_PHRASES[phraseIndex]}
                   </p>
                 </div>
+              ) : hidden ? (
+                <div className="content-warning content-warning-en">
+                  <p className="content-warning-text">{warningText}</p>
+                  <button className="btn-reveal" onClick={() => setRevealed(true)}>
+                    Show quote
+                  </button>
+                </div>
               ) : (
                 <blockquote className="quote-text quote-text-en">
                   {renderQuoteText(quote.text)}
@@ -116,7 +132,7 @@ export default function HomeEn({ dark }) {
             </div>
 
             <footer className="quote-footer">
-              {!loading && (
+              {!loading && !hidden && (
                 <>
                   <button
                     className={`btn-copy ${copied ? 'copied' : ''}`}
