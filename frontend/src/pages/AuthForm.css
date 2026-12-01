@@ -80,6 +80,48 @@
   border-color: var(--warm-gold);
 }
 
+.auth-password {
+  position: relative;
+}
+
+.auth-password .auth-input {
+  padding-right: 3rem;
+}
+
+.auth-password .auth-input::-ms-reveal {
+  display: none;
+}
+
+.auth-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.4rem;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #A07850;
+  cursor: pointer;
+}
+
+.dark .auth-password-toggle {
+  color: #C49A72;
+}
+
+.auth-password-toggle:focus-visible {
+  outline: 2px solid currentColor;
+}
+
+.auth-password-toggle svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
 .auth-btn {
   background: linear-gradient(135deg, #E8A672 0%, #E88472 100%);
   color: #FAF6F0;
