@@ -95,9 +95,46 @@
 .quote-footer {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   padding-top: 0.5rem;
+}
+
+.quote-footer-buttons,
+.favorite-prompt-links {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-favorite {
+  font-size: 1.1rem;
+}
+
+.favorite-prompt {
+  flex-basis: 100%;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.favorite-prompt p {
+  margin: 0 0 0.5rem;
+}
+
+.favorite-prompt-links {
+  flex-wrap: wrap;
+}
+
+.favorite-prompt-links a {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  padding: 0.25rem 0.65rem;
+  text-decoration: none;
+}
+
+.favorite-prompt-links a:hover {
+  text-decoration: underline;
 }
 
 .quote-meta {

@@ -22,3 +22,7 @@ class QuoteSerializer(serializers.ModelSerializer):
     class Meta:
         model = Quote
         fields = ['id', 'text', 'author', 'book', 'moods', 'keywords', 'language', 'content_warning', 'created_at']
+
+
+class FavoriteInputSerializer(serializers.Serializer):
+    quote_id = serializers.PrimaryKeyRelatedField(queryset=Quote.objects.all(), source='quote')

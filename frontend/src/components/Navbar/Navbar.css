@@ -65,6 +65,32 @@
   color: var(--text-dark);
 }
 
+.navbar-preferences {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar[dir='rtl'] .navbar-right,
+.navbar[dir='rtl'] .navbar-preferences {
+  reading-flow: flex-visual;
+}
+
+.navbar[dir='rtl'] .nav-login,
+.navbar[dir='rtl'] .theme-toggle {
+  order: 1;
+}
+
+.navbar[dir='rtl'] .navbar-preferences {
+  order: 2;
+}
+
+.navbar .nav-language {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+}
+
 /* Active state — gradient pill for whichever page is current */
 .nav-link.nav-link-active,
 .nav-link-accent.nav-link-accent-active {
