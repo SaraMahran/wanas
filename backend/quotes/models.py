@@ -58,3 +58,14 @@ class Quote(models.Model):
 
     def __str__(self):
         return f'"{self.text[:50]}" — {self.author}'
+
+
+class Favorite(models.Model):
+    user = models.ForeignKey(UserProfile, on_delete=models.CASCADE, related_name='favorites')
+    quote = models.ForeignKey(Quote, on_delete=models.CASCADE, related_name='favorites')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'quote'], name='unique_user_quote_favorite'),
+        ]

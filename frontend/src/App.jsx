@@ -1,10 +1,41 @@
 import { useState, useEffect } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar/Navbar'
 import Home from './pages/Home/Home'
 import HomeEn from './pages/HomeEn/HomeEn'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import Favorites from './pages/Favorites'
+import useFavorites from './components/QuoteCard/useFavorites'
+import { isLoggedIn } from './services/auth'
+
+function AppRoutes({ dark, setDark, favorites }) {
+  return (
+    <>
+      <Navbar dark={dark} setDark={setDark} />
+      <Routes>
+        <Route path="/" element={<Home dark={dark} favorites={favorites} />} />
+        <Route path="/en" element={<HomeEn dark={dark} favorites={favorites} />} />
+        <Route path="/login" element={<Login dark={dark} />} />
+        <Route path="/register" element={<Register dark={dark} />} />
+        <Route
+          path="/favorites"
+          element={favorites ? <Favorites dark={dark} favorites={favorites} /> : <Navigate to="/login" replace />}
+        />
+      </Routes>
+    </>
+  )
+}
+
+function SignedInRoutes(props) {
+  const favorites = useFavorites()
+  return <AppRoutes {...props} favorites={favorites} />
+}
+
+function SessionRoutes(props) {
+  useLocation()
+  return isLoggedIn() ? <SignedInRoutes {...props} /> : <AppRoutes {...props} />
+}
 
 function App() {
   const [dark, setDark] = useState(() => {
@@ -18,13 +49,7 @@ function App() {
 
   return (
     <BrowserRouter>
-      <Navbar dark={dark} setDark={setDark} />
-      <Routes>
-        <Route path="/" element={<Home dark={dark} />} />
-        <Route path="/en" element={<HomeEn dark={dark} />} />
-        <Route path="/login" element={<Login dark={dark} />} />
-        <Route path="/register" element={<Register dark={dark} />} />
-      </Routes>
+      <SessionRoutes dark={dark} setDark={setDark} />
     </BrowserRouter>
   )
 }

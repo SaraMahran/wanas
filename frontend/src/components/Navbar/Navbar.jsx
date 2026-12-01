@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { isLoggedIn } from '../../services/auth'
 import './Navbar.css'
 
 export default function Navbar({ dark, setDark }) {
@@ -23,6 +24,15 @@ export default function Navbar({ dark, setDark }) {
       </button>
 
       <div className={`navbar-right ${menuOpen ? 'menu-open' : ''}`}>
+        {isLoggedIn() && (
+          <Link
+            to="/favorites"
+            className={`nav-link ${location.pathname === '/favorites' ? 'nav-link-active' : ''}`}
+            onClick={() => setMenuOpen(false)}
+          >
+            Favorites
+          </Link>
+        )}
         <Link
           to="/login"
           className={`nav-link ${location.pathname === '/login' ? 'nav-link-active' : ''}`}

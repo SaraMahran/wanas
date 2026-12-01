@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import MoodSelector from '../../components/MoodSelector/MoodSelector'
+import { FavoriteButton, FavoritePrompt } from '../../components/QuoteCard/FavoriteControls'
 import '../../components/QuoteCard/QuoteCard.css'
 import './Home.css'
 import { getRandomQuote, getMoods } from '../../services/quotes'
@@ -13,7 +14,7 @@ const LOADING_PHRASES = [
   'خيال يهوّن من قسوة الواقع',
 ]
 
-export default function Home({ dark }) {
+export default function Home({ dark, favorites }) {
   const [quote, setQuote] = useState(null)
   const [loading, setLoading] = useState(false)
   const [showMoods, setShowMoods] = useState(false)
@@ -23,6 +24,7 @@ export default function Home({ dark }) {
   const [phraseVisible, setPhraseVisible] = useState(true)
   const [copied, setCopied] = useState(false)
   const [revealed, setRevealed] = useState(false)
+  const [showFavoritePrompt, setShowFavoritePrompt] = useState(false)
 
   // A quote with a warning stays hidden until the reader chooses to show it
   const hidden = Boolean(quote && quote.content_warning) && !revealed
@@ -61,6 +63,7 @@ export default function Home({ dark }) {
       }
       setLastQuoteId(data.id)
       setQuote(data)
+      setShowFavoritePrompt(false)
     } catch (err) {
       console.error('Failed to fetch quote', err)
     } finally {
@@ -138,19 +141,28 @@ export default function Home({ dark }) {
             <footer className="quote-footer">
               {!loading && !hidden && (
                 <>
-                  <button
-                    className={`btn-copy ${copied ? 'copied' : ''}`}
-                    onClick={copyQuote}
-                    title="نسخ الاقتباس"
-                  >
-                    {copied ? '✓' : '❝❞'}
-                  </button>
+                  <div className="quote-footer-buttons">
+                    <button
+                      className={`btn-copy ${copied ? 'copied' : ''}`}
+                      onClick={copyQuote}
+                      title="نسخ الاقتباس"
+                    >
+                      {copied ? '✓' : '❝❞'}
+                    </button>
+                    <FavoriteButton
+                      lang="ar"
+                      quote={quote}
+                      favorites={favorites}
+                      showPrompt={() => setShowFavoritePrompt(true)}
+                    />
+                  </div>
                   <div className="quote-meta">
                     <span className="quote-author">— {quote.author}</span>
                     {quote.book && <span className="quote-book">{quote.book}</span>}
                   </div>
                 </>
               )}
+              {!loading && !hidden && !favorites && showFavoritePrompt && <FavoritePrompt lang="ar" />}
             </footer>
           </article>
 

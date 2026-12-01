@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Quote, Mood
+from .models import Quote, Mood, Favorite
 
 
 @admin.register(Mood)
@@ -14,3 +14,8 @@ class QuoteAdmin(admin.ModelAdmin):
     search_fields = ['text', 'author', 'book', 'keywords']
     list_filter = ['moods']
     filter_horizontal = ['moods']
+
+
+@admin.register(Favorite)
+class FavoriteAdmin(admin.ModelAdmin):
+    list_display = ['user', 'quote', 'created_at']
