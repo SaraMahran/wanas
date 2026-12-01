@@ -1,0 +1,38 @@
+/* English version overrides — LTR layout */
+.home-en {
+  direction: ltr;
+}
+
+.hero-en {
+  direction: ltr;
+  text-align: center;
+}
+
+.hero-en .hero-tagline {
+  font-family: 'Lora', serif;
+  direction: ltr;
+}
+
+.hero-en .hero-author,
+.hero-en .hero-sub {
+  direction: ltr;
+}
+
+.quote-card-en .quote-text-en {
+  direction: ltr;
+  text-align: left;
+  font-family: 'Lora', serif;
+}
+
+.quote-card-en .quote-text-en span {
+  display: block;
+}
+
+.quote-meta-en {
+  direction: ltr;
+  text-align: left;
+}
+
+.quote-card-en .quote-book::before {
+  content: ", ";
+}

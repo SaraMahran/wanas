@@ -3,9 +3,17 @@ from .models import Quote, Mood
 
 
 class MoodSerializer(serializers.ModelSerializer):
+    display_name = serializers.SerializerMethodField()
+
     class Meta:
         model = Mood
-        fields = ['id', 'name', 'emoji']
+        fields = ['id', 'name', 'name_en', 'emoji', 'display_name']
+
+    def get_display_name(self, obj):
+        lang = self.context.get('lang', 'ar')
+        if lang == 'en' and obj.name_en:
+            return obj.name_en
+        return obj.name
 
 
 class QuoteSerializer(serializers.ModelSerializer):
@@ -13,4 +21,4 @@ class QuoteSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Quote
-        fields = ['id', 'text', 'author', 'book', 'moods', 'keywords', 'created_at']
+        fields = ['id', 'text', 'author', 'book', 'moods', 'keywords', 'language', 'created_at']

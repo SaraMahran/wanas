@@ -1,12 +1,11 @@
 from django.db import models
-from users.models import UserProfile
-from django.db import models
 from pgvector.django import VectorField
 from users.models import UserProfile
 
+
 class Mood(models.Model):
-    # Predefined moods users can pick from
     name = models.CharField(max_length=50, unique=True)
+    name_en = models.CharField(max_length=50, blank=True, null=True)
     emoji = models.CharField(max_length=10)
     description = models.TextField(blank=True, null=True)
 
@@ -15,6 +14,11 @@ class Mood(models.Model):
 
 
 class Quote(models.Model):
+    LANGUAGE_CHOICES = [
+        ('ar', 'Arabic'),
+        ('en', 'English'),
+    ]
+
     text = models.TextField()
     author = models.CharField(max_length=255)
     book = models.CharField(max_length=255, blank=True, null=True)
@@ -25,6 +29,11 @@ class Quote(models.Model):
         blank=True,
         null=True,
         help_text="Comma-separated keywords e.g. hope, loss, time, identity"
+    )
+    language = models.CharField(
+        max_length=2,
+        choices=LANGUAGE_CHOICES,
+        default='ar',
     )
     added_by = models.ForeignKey(
         UserProfile,
