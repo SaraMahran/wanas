@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react'
-import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom'
+import { useState, useEffect, useRef } from 'react'
+import { BrowserRouter, Navigate, Routes, Route, useLocation, useNavigate } from 'react-router-dom'
 import Navbar from './components/Navbar/Navbar'
 import Home from './pages/Home/Home'
 import HomeEn from './pages/HomeEn/HomeEn'
@@ -33,7 +33,32 @@ function SignedInRoutes(props) {
 }
 
 function SessionRoutes(props) {
-  useLocation()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const lastLocation = useRef(null)
+
+  useEffect(() => {
+    if (lastLocation.current === location) return
+    const firstLoad = lastLocation.current === null
+    lastLocation.current = location
+
+    const { pathname } = location
+    try {
+      if (firstLoad && pathname === '/' && localStorage.getItem('wanas-lang') === 'en') {
+        navigate('/en', { replace: true })
+        return
+      }
+
+      if (pathname === '/') {
+        localStorage.setItem('wanas-lang', 'ar')
+      } else if (pathname.startsWith('/en')) {
+        localStorage.setItem('wanas-lang', 'en')
+      }
+    } catch {
+      // Language preference is optional when browser storage is unavailable.
+    }
+  }, [location, navigate])
+
   return isLoggedIn() ? <SignedInRoutes {...props} /> : <AppRoutes {...props} />
 }
 
