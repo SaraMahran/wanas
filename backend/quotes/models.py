@@ -19,6 +19,11 @@ class Quote(models.Model):
         ('en', 'English'),
     ]
 
+    CONTENT_WARNING_CHOICES = [
+        ('eating_disorders', 'Eating disorders'),
+        ('self_harm', 'Self-harm'),
+    ]
+
     text = models.TextField()
     author = models.CharField(max_length=255)
     book = models.CharField(max_length=255, blank=True, null=True)
@@ -34,6 +39,13 @@ class Quote(models.Model):
         max_length=2,
         choices=LANGUAGE_CHOICES,
         default='ar',
+    )
+    content_warning = models.CharField(
+        max_length=30,
+        choices=CONTENT_WARNING_CHOICES,
+        blank=True,
+        default='',
+        help_text="Leave empty for most quotes. If set, readers see a warning before the quote."
     )
     added_by = models.ForeignKey(
         UserProfile,

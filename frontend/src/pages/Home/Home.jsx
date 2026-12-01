@@ -1,10 +1,9 @@
-
-
 import { useState, useEffect } from 'react'
 import MoodSelector from '../../components/MoodSelector/MoodSelector'
 import '../../components/QuoteCard/QuoteCard.css'
 import './Home.css'
 import { getRandomQuote, getMoods } from '../../services/quotes'
+import { CONTENT_WARNINGS } from '../../services/contentWarnings'
 
 const LOADING_PHRASES = [
   'ونيس يؤنس روحي في ليالى الصمت',
@@ -23,6 +22,13 @@ export default function Home({ dark }) {
   const [phraseIndex, setPhraseIndex] = useState(0)
   const [phraseVisible, setPhraseVisible] = useState(true)
   const [copied, setCopied] = useState(false)
+  const [revealed, setRevealed] = useState(false)
+
+  // A quote with a warning stays hidden until the reader chooses to show it
+  const hidden = Boolean(quote && quote.content_warning) && !revealed
+  const warningText = quote && quote.content_warning
+    ? (CONTENT_WARNINGS[quote.content_warning]?.ar ?? 'هذا الاقتباس قد يكون حساساً')
+    : ''
 
   useEffect(() => {
     getMoods().then(data => setMoods(data)).catch(() => {})
@@ -40,22 +46,12 @@ export default function Home({ dark }) {
     return () => clearInterval(cycle)
   }, [loading])
 
-  const handleCopy = () => {
-    if (!quote) return
-    const attribution = quote.book
-      ? `— ${quote.author}، ${quote.book}`
-      : `— ${quote.author}`
-    const text = `❝ ${quote.text} ❞\n\n${attribution}`
-    navigator.clipboard.writeText(text).then(() => {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    })
-  }
-
   const fetchQuote = async (moodId = null, retries = 3) => {
     setLoading(true)
     setPhraseVisible(true)
     setShowMoods(false)
+    setCopied(false)
+    setRevealed(false)
     try {
       let data = await getRandomQuote(moodId)
       let attempts = 0
@@ -70,6 +66,17 @@ export default function Home({ dark }) {
     } finally {
       setLoading(false)
     }
+  }
+
+  const copyQuote = () => {
+    if (!quote) return
+    const author = quote.author || ''
+    const book = quote.book ? `، ${quote.book}` : ''
+    const text = `❝ ${quote.text} ❞\n\n— ${author}${book}`
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    })
   }
 
   const renderQuoteText = (text) => {
@@ -112,6 +119,13 @@ export default function Home({ dark }) {
                     {LOADING_PHRASES[phraseIndex]}
                   </p>
                 </div>
+              ) : hidden ? (
+                <div className="content-warning">
+                  <p className="content-warning-text">{warningText}</p>
+                  <button className="btn-reveal" onClick={() => setRevealed(true)}>
+                    عرض الاقتباس
+                  </button>
+                </div>
               ) : (
                 <blockquote className="quote-text">
                   {renderQuoteText(quote.text)}
@@ -122,29 +136,19 @@ export default function Home({ dark }) {
             </div>
 
             <footer className="quote-footer">
-              {!loading && quote && (
+              {!loading && !hidden && (
                 <>
+                  <button
+                    className={`btn-copy ${copied ? 'copied' : ''}`}
+                    onClick={copyQuote}
+                    title="نسخ الاقتباس"
+                  >
+                    {copied ? '✓' : '❝❞'}
+                  </button>
                   <div className="quote-meta">
                     <span className="quote-author">— {quote.author}</span>
                     {quote.book && <span className="quote-book">{quote.book}</span>}
                   </div>
-                  <button
-                    className={`btn-copy${copied ? ' copied' : ''}`}
-                    onClick={handleCopy}
-                    title="نسخ"
-                    aria-label="نسخ الاقتباس"
-                  >
-                    {copied ? (
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                        <polyline points="20 6 9 17 4 12"/>
-                      </svg>
-                    ) : (
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                      </svg>
-                    )}
-                  </button>
                 </>
               )}
             </footer>
